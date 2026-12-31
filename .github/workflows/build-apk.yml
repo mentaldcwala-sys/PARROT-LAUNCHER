@@ -19,6 +19,13 @@ jobs:
 
       - name: Build debug APK
         run: |
+          G=$(find . -name gradlew -type f | head -n 1)
+          if [ -z "$G" ]; then
+            echo "No gradlew found. Files in this repo:"
+            find . -maxdepth 3 -not -path './.git*'
+            exit 1
+          fi
+          cd "$(dirname "$G")"
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
